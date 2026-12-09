@@ -1,15 +1,12 @@
 "use client";
 import { FormEvent, useEffect, useRef, useState } from "react";
 
-type Family = { id: string; code: string; name: string };
 const fmt = (ms: number) => {
   const cent = Math.floor(ms / 10) % 100;
   const total = Math.floor(ms / 1000);
   return `${String(Math.floor(total / 60)).padStart(2,"0")}:${String(total % 60).padStart(2,"0")}.${String(cent).padStart(2,"0")}`;
 };
 export default function CronoanalisePage() {
-  const [families,setFamilies] = useState<Family[]>([]);
-  const [family,setFamily] = useState("");
   const [partCode,setPartCode] = useState("");
   const [machine,setMachine] = useState("");
   const [operator,setOperator] = useState("");
@@ -22,7 +19,6 @@ export default function CronoanalisePage() {
   const [error,setError] = useState("");
   const startAt = useRef(0);
   const base = useRef(0);
-  useEffect(() => { fetch("/api/families").then(r=>r.json()).then(d=>{if(Array.isArray(d))setFamilies(d)}).catch(()=>{}); }, []);
   useEffect(() => {
     if (!running) return;
     const tick = () => setElapsed(base.current + performance.now() - startAt.current);
@@ -53,7 +49,6 @@ export default function CronoanalisePage() {
     <header><a className="back" href="/">← Famílias</a><div><b>APP Cronoanálise</b><small>Registro de tempos</small></div><span className="tag">ESTUDO</span></header>
     <section className="hero"><label>ESTUDO DE TEMPOS</label><h1>Nova cronoanálise</h1><p>Identifique a operação, cronometre cada ciclo e salve as voltas para análise posterior.</p></section>
     <form className="panel study-form" onSubmit={save}>
-      <label>Família (opcional)<select value={family} onChange={e=>setFamily(e.target.value)}><option value="">Selecione a família</option>{families.map(f=><option key={f.id} value={f.id}>{f.code} — {f.name}</option>)}</select></label>
       <div className="fields">
         <label>Código da peça<input value={partCode} onChange={e=>setPartCode(e.target.value)} placeholder="Ex.: PEÇA-001" required/></label>
         <label>Máquina<input value={machine} onChange={e=>setMachine(e.target.value)} placeholder="Ex.: Torno 02" required/></label>
