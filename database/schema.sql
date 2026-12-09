@@ -7,6 +7,16 @@ BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
+-- 0. Contas locais: senha armazenada somente como hash bcrypt.
+CREATE TABLE IF NOT EXISTS app_users (
+    id            uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    name          text NOT NULL CHECK (btrim(name) <> ''),
+    email         text NOT NULL UNIQUE,
+    password_hash text NOT NULL,
+    created_at    timestamptz NOT NULL DEFAULT now()
+);
+
+
 -- 1. Cadastro-base
 CREATE TABLE IF NOT EXISTS families (
     id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
