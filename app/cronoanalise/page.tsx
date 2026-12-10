@@ -37,7 +37,7 @@ export default function CronoanalisePage(){
  }
  useEffect(()=>{if(families.length&&stageId&&!familyId){void findFamilyForStage(stageId);}},[families,stageId,familyId]);
  async function findFamilyForStage(id:string){
-  for(const f of families){const r=await fetch("/api/flowcharts?familyId="+encodeURIComponent(f.id));if(!r.ok)continue;const fs=await r.json();for(const fl of fs){const sr=await fetch("/api/stages?revisionId="+encodeURIComponent(fl.revision_id));if(!sr.ok)continue;const ss=await sr.json();if(ss.some((s:Stage)=>s.id===id)){setFamilyId(f.id);setFlow(fl);setStages(ss);return;}}}
+  for(const f of families){const r=await fetch("/api/flowcharts?familyId="+encodeURIComponent(f.id));if(!r.ok)continue;const fs=await r.json();for(const fl of fs){const sr=await fetch("/api/stages?revisionId="+encodeURIComponent(fl.revision_id));if(!sr.ok)continue;const ss=await sr.json();if(ss.some((s:Stage)=>s.id===id)){const pr=await fetch("/api/parts?familyId="+encodeURIComponent(f.id));const ps=await pr.json();setParts(pr.ok?ps:[]);setFamilyId(f.id);setFlow(fl);setStages(ss);return;}}}
  }
  async function chooseFamily(id:string){
   setFamilyId(id);setFlow(null);setStages([]);setStageId("");setParts([]);setPartId("");setPartCode("");setMachine("");
@@ -46,7 +46,7 @@ export default function CronoanalisePage(){
  }
  function chooseStage(id:string){setStageId(id);const s=stages.find(x=>x.id===id);setMachine(s?.default_machine||"");}
  function choosePart(id:string){setPartId(id);const p=parts.find(x=>x.id===id);setPartCode(p?p.code+(p.variant?" · "+p.variant:""):"");}
- async function addPart(e:FormEvent){e.preventDefault();if(!familyId)return;try{const r=await fetch("/api/parts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({familyId,code:newPartCode,name:newPartName})});const d=await r.json();if(!r.ok)throw Error(d.error);setParts(a=>[...a,d]);setPartId(d.id);setPartCode(d.code);setNewPart(false);setNewPartCode("");setNewPartName("");setError("");}catch(e){setError(e instanceof Error?e.message:"Não foi possível cadastrar a peça.");}}
+ async function addPart(){if(!familyId)return;try{const r=await fetch("/api/parts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({familyId,code:newPartCode,name:newPartName})});const d=await r.json();if(!r.ok)throw Error(d.error);setParts(a=>[...a,d]);setPartId(d.id);setPartCode(d.code);setNewPart(false);setNewPartCode("");setNewPartName("");setError("");}catch(e){setError(e instanceof Error?e.message:"Não foi possível cadastrar a peça.");}}
  function start(){if(running)return;startAt.current=performance.now();setRunning(true);setError("");}
  function pause(){if(!running)return;base.current+=performance.now()-startAt.current;setElapsed(base.current);setRunning(false);}
  function lap(){const now=performance.now(),total=running?base.current+now-startAt.current:base.current,previous=laps.reduce((a,b)=>a+b,0),split=total-previous;if(split>0)setLaps(old=>[...old,Number((split/1000).toFixed(3))]);}
@@ -74,7 +74,7 @@ export default function CronoanalisePage(){
     <label>Operador<input value={operator} onChange={e=>setOperator(e.target.value)} placeholder="Quem executa a operação" required/></label>
     <label>Responsável pelo estudo<input value={analyst} onChange={e=>setAnalyst(e.target.value)} placeholder="Quem está cronometrando" required/></label>
    </div>
-   {familyId&&<div className="part-actions"><button type="button" className="light" onClick={()=>setNewPart(v=>!v)}>{newPart?"Cancelar cadastro":"＋ Cadastrar peça nesta família"}</button>{newPart&&<div className="fields"><label>Código<input value={newPartCode} onChange={e=>setNewPartCode(e.target.value)} required/></label><label>Nome<input value={newPartName} onChange={e=>setNewPartName(e.target.value)} required/></label><button type="button" onClick={()=>void addPart(new Event("submit") as unknown as FormEvent)}>Salvar peça</button></div>}</div>}
+   {familyId&&<div className="part-actions"><button type="button" className="light" onClick={()=>setNewPart(v=>!v)}>{newPart?"Cancelar cadastro":"＋ Cadastrar peça nesta família"}</button>{newPart&&<div className="fields"><label>Código<input value={newPartCode} onChange={e=>setNewPartCode(e.target.value)} required/></label><label>Nome<input value={newPartName} onChange={e=>setNewPartName(e.target.value)} required/></label><button type="button" onClick={()=>void addPart()}>Salvar peça</button></div>}</div>}
    <section className="stopwatch"><label>CRONÔMETRO</label><strong className="clock">{fmt(elapsed)}</strong><div className="timer-actions">{!running?<button type="button" onClick={start}>{elapsed?"Continuar":"Iniciar"}</button>:<button type="button" onClick={pause}>Pausar</button>}<button type="button" className="light" onClick={lap} disabled={elapsed===0}>Registrar volta</button><button type="button" className="light" onClick={reset}>Zerar</button></div><p className="hint">Registre uma volta ao concluir cada ciclo. Cada observação será salva individualmente.</p></section>
    <div className="heading"><h2>Voltas registradas</h2><b>{laps.length} ciclos</b></div>
    {laps.length?<div className="lap-list">{laps.map((v,i)=><div className="lap" key={i}><span>Volta {i+1}</span><b>{v.toFixed(3)} s</b></div>)}</div>:<p className="empty">Nenhuma volta registrada ainda.</p>}
