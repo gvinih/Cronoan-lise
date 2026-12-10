@@ -83,6 +83,8 @@ CREATE TABLE IF NOT EXISTS stages (
     name                text NOT NULL,
     sequence_no         integer NOT NULL,
     description         text,
+    sector              text,
+    default_machine     text,
     created_at          timestamptz NOT NULL DEFAULT now(),
     CONSTRAINT stages_code_not_blank CHECK (btrim(code) <> ''),
     CONSTRAINT stages_name_not_blank CHECK (btrim(name) <> ''),
@@ -115,6 +117,7 @@ CREATE TABLE IF NOT EXISTS time_studies (
     rating_factor      numeric(8,4) NOT NULL DEFAULT 1.0000,
     allowance_percent numeric(7,4) NOT NULL DEFAULT 0,
     standard_time_sec  numeric(12,4),
+    part_id            uuid REFERENCES parts(id) ON DELETE RESTRICT,
     notes              text,
     status             text NOT NULL DEFAULT 'draft'
                        CHECK (status IN ('draft', 'validated', 'superseded')),
@@ -145,6 +148,7 @@ CREATE INDEX IF NOT EXISTS idx_stages_revision_sequence ON stages(flowchart_revi
 CREATE INDEX IF NOT EXISTS idx_stage_parts_part_id ON stage_parts(part_id);
 CREATE INDEX IF NOT EXISTS idx_time_studies_stage_part_date ON time_studies(stage_part_id, studied_at DESC);
 CREATE INDEX IF NOT EXISTS idx_time_observations_study_id ON time_observations(time_study_id);
+CREATE INDEX IF NOT EXISTS idx_time_studies_part_id ON time_studies(part_id);
 
 -- 8. Visão de apoio: resumo estatístico das observações por estudo.
 -- O tempo padrão continua armazenado no estudo após validação; esta visão não o calcula automaticamente.
