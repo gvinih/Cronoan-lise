@@ -27,7 +27,7 @@ export async function POST(req: Request) {
   const family=(await client.query("INSERT INTO families(code,name,description,daily_demand,available_time_sec_per_day,lead_time_sec) VALUES($1,$2,$3,$4,$5,$6) RETURNING id,code,name,description,daily_demand,available_time_sec_per_day,lead_time_sec",[code,name,description,b.dailyDemand||null,b.availableTimeSecPerDay||null,b.leadTimeSec||null])).rows[0];
   const flow=(await client.query("INSERT INTO flowcharts(family_id,code,name) VALUES($1,$2,$3) RETURNING id,code,name",[family.id,code+"-FLX",flowName])).rows[0];
   const revision=(await client.query("INSERT INTO flowchart_revisions(flowchart_id,revision_code,status) VALUES($1,'A','draft') RETURNING id,revision_code",[flow.id])).rows[0];
-  for(let i=0;i<stages.length;i++){const s=stages[i];await client.query("INSERT INTO stages(flowchart_revision_id,code,name,sequence_no,description,standard_time_sec) VALUES($1,$2,$3,$4,$5,$6)",[revision.id,String(s.code).trim(),String(s.name).trim(),i+1,String(s.description??"").trim()||null,s.standardTimeSec||null]);}
+  for(let i=0;i<stages.length;i++){const s=stages[i];await client.query("INSERT INTO stages(flowchart_revision_id,code,name,sequence_no,description,standard_time_sec) VALUES($1,$2,$3,$4,$5,$6)",[revision.id,String(s.code).trim(),String(s.name).trim(),i+1,String(s.description??"").trim()||null,(s.standard_time_sec ?? s.standardTimeSec) || null]);}
   await client.query("COMMIT");
   return NextResponse.json({...family,flowchart:flow,revision_id:revision.id}, {status:201});
  } catch(e: unknown) {
@@ -56,8 +56,8 @@ export async function PUT(req: Request) {
   await client.query("UPDATE stages SET code='__EDIT__'||id::text WHERE flowchart_revision_id=$1",[revisionId]);
   for(let i=0;i<stages.length;i++){
    const s=stages[i], stageId=String(s.id??"").trim();
-   if(stageId){await client.query("UPDATE stages SET code=$2,name=$3,sequence_no=$4,description=$5,standard_time_sec=$6 WHERE id=$1 AND flowchart_revision_id=$7",[stageId,String(s.code).trim(),String(s.name).trim(),i+1,String(s.description??"").trim()||null,s.standardTimeSec||null,revisionId]);}
-   else {await client.query("INSERT INTO stages(flowchart_revision_id,code,name,sequence_no,description,standard_time_sec) VALUES($1,$2,$3,$4,$5,$6)",[revisionId,String(s.code).trim(),String(s.name).trim(),i+1,String(s.description??"").trim()||null,s.standardTimeSec||null]);}
+   if(stageId){await client.query("UPDATE stages SET code=$2,name=$3,sequence_no=$4,description=$5,standard_time_sec=$6 WHERE id=$1 AND flowchart_revision_id=$7",[stageId,String(s.code).trim(),String(s.name).trim(),i+1,String(s.description??"").trim()||null,(s.standard_time_sec ?? s.standardTimeSec) || null,revisionId]);}
+   else {await client.query("INSERT INTO stages(flowchart_revision_id,code,name,sequence_no,description,standard_time_sec) VALUES($1,$2,$3,$4,$5,$6)",[revisionId,String(s.code).trim(),String(s.name).trim(),i+1,String(s.description??"").trim()||null,(s.standard_time_sec ?? s.standardTimeSec) || null]);}
   }
   await client.query("COMMIT");
   return NextResponse.json({family:family.rows[0],updated:true});
