@@ -1,12 +1,12 @@
 "use client";
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";\nimport { useSearchParams } from "next/navigation";
 
 const fmt = (ms: number) => {
   const cent = Math.floor(ms / 10) % 100;
   const total = Math.floor(ms / 1000);
   return `${String(Math.floor(total / 60)).padStart(2,"0")}:${String(total % 60).padStart(2,"0")}.${String(cent).padStart(2,"0")}`;
 };
-export default function CronoanalisePage() {
+export default function CronoanalisePage() {\n  const params=useSearchParams();\n  const stageId=params.get("stageId")||"";\n  const stageName=params.get("stageName")||"";
   const [partCode,setPartCode] = useState("");
   const [machine,setMachine] = useState("");
   const [operator,setOperator] = useState("");
@@ -39,15 +39,15 @@ export default function CronoanalisePage() {
   async function save(e: FormEvent) {
     e.preventDefault(); pause(); setBusy(true); setError(""); setMessage("");
     try {
-      const r=await fetch("/api/time-studies",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({partCode,machine,operator,analyst,laps})});
+      const r=await fetch("/api/time-studies",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({partCode,machine,operator,analyst,laps,stageId})});
       const d=await r.json(); if(!r.ok) throw new Error(d.error||"Falha ao salvar.");
       setMessage(`Estudo salvo. ${d.lapsSaved} volta(s) registrada(s).`); reset();
     } catch(e) { setError(e instanceof Error?e.message:"Falha ao salvar."); }
     finally { setBusy(false); }
   }
   return <main className="wrap">
-    <header><a className="back" href="/">← Famílias</a><div><b>APP Cronoanálise</b><small>Registro de tempos</small></div><span className="tag">ESTUDO</span></header>
-    <section className="hero"><label>ESTUDO DE TEMPOS</label><h1>Nova cronoanálise</h1><p>Identifique a operação, cronometre cada ciclo e salve as voltas para análise posterior.</p></section>
+    <header><a className="back" href="/">← Fluxograma</a><div><b>APP Cronoanálise</b><small>Registro de tempos</small></div><span className="tag">ESTUDO</span></header>
+    <section className="hero"><label>ESTUDO DE TEMPOS</label><h1>Nova cronoanálise</h1><p>{stageName?`Operação vinculada: ${stageName}. `:""}Identifique a operação, cronometre cada ciclo e salve as voltas para análise posterior.</p></section>
     <form className="panel study-form" onSubmit={save}>
       <div className="fields">
         <label>Código da peça<input value={partCode} onChange={e=>setPartCode(e.target.value)} placeholder="Ex.: PEÇA-001" required/></label>
