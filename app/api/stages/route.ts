@@ -10,7 +10,7 @@ export async function GET(req: Request) {
   if (!revisionId) return NextResponse.json({ error: "Informe a revisão do fluxograma." }, { status: 400 });
   try {
     const { rows } = await pool.query(
-      "SELECT id, code, name, sequence_no, description FROM stages WHERE flowchart_revision_id=$1 ORDER BY sequence_no",
+      "SELECT id, code, name, sequence_no, description, standard_time_sec FROM stages WHERE flowchart_revision_id=$1 ORDER BY sequence_no",
       [revisionId]
     );
     return NextResponse.json(rows);
@@ -30,7 +30,7 @@ export async function POST(req: Request) {
     if (!revisionId || !code || !name) return NextResponse.json({ error: "Revisão, código e nome são obrigatórios." }, { status: 400 });
     const result = await pool.query(
       "INSERT INTO stages(flowchart_revision_id, code, name, sequence_no, description) VALUES($1,$2,$3,COALESCE((SELECT MAX(sequence_no)+1 FROM stages WHERE flowchart_revision_id=$1),1),$4) RETURNING id, code, name, sequence_no, description",
-      [revisionId, code, name, description]
+      [revisionId, code, name, description, body.standardTimeSec || null]
     );
     return NextResponse.json(result.rows[0], { status: 201 });
   } catch (e: unknown) {
