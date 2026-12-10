@@ -117,3 +117,5 @@ footer{color:#788996;font-size:11px;line-height:1.6}
 .stage-fields{display:grid;grid-template-columns:.7fr 1.3fr;gap:9px}
 @media(max-width:760px){.flow-layout{grid-template-columns:1fr}.flow-toolbar{grid-template-columns:1fr;gap:8px}.flow-detail{min-height:300px}}
 @media(max-width:480px){.stage-fields{grid-template-columns:1fr}.flow-count{display:none}}
+
+.home-actions{display:flex;flex-wrap:wrap;gap:10px}.home-actions .primary-link{display:inline-flex;align-items:center;gap:8px}
