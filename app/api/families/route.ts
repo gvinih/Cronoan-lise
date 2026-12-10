@@ -57,7 +57,7 @@ export async function PUT(req: Request) {
   for(let i=0;i<stages.length;i++){
    const s=stages[i], stageId=String(s.id??"").trim();
    if(stageId){await client.query("UPDATE stages SET code=$2,name=$3,sequence_no=$4,description=$5,standard_time_sec=$6,sector=$7,default_machine=$8 WHERE id=$1 AND flowchart_revision_id=$9",[stageId,String(s.code).trim(),String(s.name).trim(),i+1,String(s.description??"").trim()||null,(s.standard_time_sec ?? s.standardTimeSec) || null,String(s.sector??"").trim()||null,String(s.default_machine??"").trim()||null,revisionId]);}
-   else {await client.query("INSERT INTO stages(flowchart_revision_id,code,name,sequence_no,description,standard_time_sec,sector,default_machine) VALUES($1,$2,$3,$4,$5,$6,$7,$8)",[revisionId,String(s.code).trim(),String(s.name).trim(),i+1,String(s.description??"").trim()||null,(s.standard_time_sec ?? s.standardTimeSec) || null]);}
+   else {await client.query("INSERT INTO stages(flowchart_revision_id,code,name,sequence_no,description,standard_time_sec,sector,default_machine) VALUES($1,$2,$3,$4,$5,$6,$7,$8)",[revisionId,String(s.code).trim(),String(s.name).trim(),i+1,String(s.description??"").trim()||null,(s.standard_time_sec ?? s.standardTimeSec) || null,String(s.sector??"").trim()||null,String(s.default_machine??"").trim()||null]);}
   }
   await client.query("COMMIT");
   return NextResponse.json({family:family.rows[0],updated:true});
