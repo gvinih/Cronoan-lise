@@ -7,7 +7,7 @@ type Study={id:string;part_code:string|null;machine:string|null;operator_name:st
 type View="overview"|"families"|"new-family";
 type FamilyTab="flow"|"times"|"layout";
 const blankStage=()=>({code:"OP-10",name:"",sequence_no:1,description:"",standard_time_sec:null as number|null,sector:"",default_machine:""});
-const seconds=(v:number|null|undefined)=>v==null?"—":v>=3600?(v/3600).toFixed(2)+" h":v>=60?(v/60).toFixed(2)+" min":v.toFixed(2)+" s";
+const seconds=(v:number|string|null|undefined)=>{const n=Number(v);return v==null||!Number.isFinite(n)?"—":n>=3600?(n/3600).toFixed(2)+" h":n>=60?(n/60).toFixed(2)+" min":n.toFixed(2)+" s";};
 export default function Home(){
  const [view,setView]=useState<View>("overview"),[items,setItems]=useState<Family[]>([]);
  const [code,setCode]=useState(""),[name,setName]=useState(""),[description,setDescription]=useState(""),[flowName,setFlowName]=useState("Processo de fabricação");
