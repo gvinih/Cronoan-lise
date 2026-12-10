@@ -10,7 +10,7 @@ export async function GET(req: Request) {
   if (!revisionId) return NextResponse.json({ error: "Informe a revisão do fluxograma." }, { status: 400 });
   try {
     const { rows } = await pool.query(
-      "SELECT id, code, name, sequence_no, description, standard_time_sec, COALESCE(NULLIF(sector, ''), name) AS sector, default_machine FROM stages WHERE flowchart_revision_id=$1 ORDER BY sequence_no",
+      "SELECT s.id, s.code, s.name, s.sequence_no, s.description, s.standard_time_sec, COALESCE(NULLIF(s.sector, ''), s.name) AS sector, s.default_machine, AVG(o.observed_time_sec)::numeric(12,3) AS observed_average_sec, COUNT(DISTINCT ts.id)::int AS studies_count FROM stages s LEFT JOIN time_studies ts ON ts.stage_id=s.id LEFT JOIN time_observations o ON o.time_study_id=ts.id WHERE s.flowchart_revision_id=$1 GROUP BY s.id ORDER BY s.sequence_no",
       [revisionId]
     );
     return NextResponse.json(rows);
