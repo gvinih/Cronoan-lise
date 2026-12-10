@@ -29,7 +29,7 @@ export async function POST(req: Request) {
     const description = String(body.description ?? "").trim() || null;
     if (!revisionId || !code || !name) return NextResponse.json({ error: "Revisão, código e nome são obrigatórios." }, { status: 400 });
     const result = await pool.query(
-      "INSERT INTO stages(flowchart_revision_id, code, name, sequence_no, description) VALUES($1,$2,$3,COALESCE((SELECT MAX(sequence_no)+1 FROM stages WHERE flowchart_revision_id=$1),1),$4) RETURNING id, code, name, sequence_no, description",
+      "INSERT INTO stages(flowchart_revision_id, code, name, sequence_no, description, standard_time_sec) VALUES($1,$2,$3,COALESCE((SELECT MAX(sequence_no)+1 FROM stages WHERE flowchart_revision_id=$1),1),$4,$5) RETURNING id, code, name, sequence_no, description, standard_time_sec",
       [revisionId, code, name, description, body.standardTimeSec || null]
     );
     return NextResponse.json(result.rows[0], { status: 201 });
