@@ -10,7 +10,7 @@ export async function GET(req: Request) {
   if (!revisionId) return NextResponse.json({ error: "Informe a revisão do fluxograma." }, { status: 400 });
   try {
     const { rows } = await pool.query(
-      "SELECT id, code, name, sequence_no, description, standard_time_sec, sector, default_machine FROM stages WHERE flowchart_revision_id=$1 ORDER BY sequence_no",
+      "SELECT id, code, name, sequence_no, description, standard_time_sec, COALESCE(NULLIF(sector, ''), name) AS sector, default_machine FROM stages WHERE flowchart_revision_id=$1 ORDER BY sequence_no",
       [revisionId]
     );
     return NextResponse.json(rows);
