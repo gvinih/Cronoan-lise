@@ -432,3 +432,14 @@ html,body{min-height:100%;background:var(--ui-canvas);color:var(--ui-ink)}
 .family-hub .flow-node-main small{font-size:10px;}
 .family-hub .flow-node-action{font-size:10px;}
 @media(max-width:540px){.family-hub .flow-node{grid-template-columns:58px minmax(0,1fr);min-height:68px;padding:12px;}.family-hub .flow-node-action{grid-column:2;text-align:left;}}
+
+
+.process-context{display:flex;align-items:center;flex-wrap:wrap;gap:9px 18px;padding:14px 16px;border:1px solid #dce7f1;border-radius:10px;background:#f4f8fc;color:#53687c;font-size:12px}
+.process-context b{flex-basis:100%;color:#194d7c;font-size:13px}
+.process-context small{color:#7c8d9d}
+.part-actions{display:grid;gap:12px}
+.part-actions>.fields{align-items:end;padding:14px;background:#f7f9fc;border:1px solid #e4ebf2;border-radius:10px}
+.part-actions .fields button{min-height:40px}
+.draft-stage-fields{grid-template-columns:75px repeat(5,minmax(0,1fr))}
+@media(max-width:900px){.draft-stage-fields{grid-template-columns:repeat(3,minmax(0,1fr))}.draft-stage-index{grid-row:span 2}}
+@media(max-width:600px){.draft-stage-fields{grid-template-columns:1fr}.draft-stage-index{grid-row:auto}.process-context{align-items:flex-start;flex-direction:column;gap:6px}.process-context b{flex-basis:auto}}
