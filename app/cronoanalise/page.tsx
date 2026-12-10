@@ -1,12 +1,15 @@
 "use client";
-import { FormEvent, useEffect, useRef, useState } from "react";\nimport { useSearchParams } from "next/navigation";
+import { FormEvent, useEffect, useRef, useState } from "react";
 
 const fmt = (ms: number) => {
   const cent = Math.floor(ms / 10) % 100;
   const total = Math.floor(ms / 1000);
   return `${String(Math.floor(total / 60)).padStart(2,"0")}:${String(total % 60).padStart(2,"0")}.${String(cent).padStart(2,"0")}`;
 };
-export default function CronoanalisePage() {\n  const params=useSearchParams();\n  const stageId=params.get("stageId")||"";\n  const stageName=params.get("stageName")||"";
+export default function CronoanalisePage() {
+  const [stageId,setStageId]=useState("");
+  const [stageName,setStageName]=useState("");
+  useEffect(()=>{const p=new URLSearchParams(window.location.search);setStageId(p.get("stageId")||"");setStageName(p.get("stageName")||"");},[]);
   const [partCode,setPartCode] = useState("");
   const [machine,setMachine] = useState("");
   const [operator,setOperator] = useState("");
