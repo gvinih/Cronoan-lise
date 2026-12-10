@@ -443,3 +443,31 @@ html,body{min-height:100%;background:var(--ui-canvas);color:var(--ui-ink)}
 .draft-stage-fields{grid-template-columns:75px repeat(5,minmax(0,1fr))}
 @media(max-width:900px){.draft-stage-fields{grid-template-columns:repeat(3,minmax(0,1fr))}.draft-stage-index{grid-row:span 2}}
 @media(max-width:600px){.draft-stage-fields{grid-template-columns:1fr}.draft-stage-index{grid-row:auto}.process-context{align-items:flex-start;flex-direction:column;gap:6px}.process-context b{flex-basis:auto}}
+
+
+/* Contraste e hierarquia dos tempos no fluxograma e nos detalhes da operação */
+.family-hub .flow-node{grid-template-columns:76px minmax(0,1fr) 82px;gap:12px}
+.family-hub .flow-node-main{display:flex;flex-direction:column;gap:5px}
+.family-hub .flow-node-main b{font-size:13px;color:#193b5b!important;font-weight:800}
+.family-hub .flow-node-main .flow-node-context{font-size:10px;line-height:1.4;color:#62788d!important;white-space:normal}
+.flow-time-metrics{display:flex;flex-wrap:wrap;gap:7px;margin-top:3px}
+.time-metric{display:inline-flex;flex-direction:column;gap:4px;min-width:118px;padding:7px 10px;border-radius:7px;border:1px solid #dce6f0;background:#f5f8fc}
+.time-metric small{font-size:8px!important;line-height:1.2;font-weight:850;letter-spacing:.65px;color:#58718a!important}
+.time-metric b{font-size:13px!important;line-height:1.2;font-weight:850;color:#174b7e!important;font-variant-numeric:tabular-nums}
+.time-metric.observed{background:#eaf3fc;border-color:#c4d9ed}
+.time-metric.observed b{color:#0e5797!important}
+.time-metric.standard{background:#f2f5f8;border-color:#d7e0e8}
+.time-metric.studies{background:#f5f7fa}
+.operation-header{align-items:flex-start}
+.operation-header>div:first-child{min-width:0;flex:1}
+.operation-header .operation-detail-hint{margin:10px 0 0;font-size:10px;color:#62788d;line-height:1.5}
+.operation-time-metrics{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
+.operation-time-metrics .time-metric{min-width:145px;padding:11px 13px;box-shadow:0 2px 6px #173b5408}
+.operation-time-metrics .time-metric b{font-size:17px!important}
+@media(max-width:540px){
+ .family-hub .flow-node{grid-template-columns:48px minmax(0,1fr);gap:8px}
+ .family-hub .flow-node-action{grid-column:2;text-align:left}
+ .flow-time-metrics{gap:6px}
+ .time-metric{min-width:calc(50% - 4px);flex:1}
+ .operation-time-metrics .time-metric{min-width:calc(50% - 5px)}
+}
