@@ -37,7 +37,7 @@ export default function CronoanalisePage(){
  }
  useEffect(()=>{if(families.length&&stageId&&!familyId){void findFamilyForStage(stageId);}},[families,stageId,familyId]);
  async function findFamilyForStage(id:string){
-  for(const f of families){const r=await fetch("/api/flowcharts?familyId="+encodeURIComponent(f.id));if(!r.ok)continue;const fs=await r.json();for(const fl of fs){const sr=await fetch("/api/stages?revisionId="+encodeURIComponent(fl.revision_id));if(!sr.ok)continue;const ss=await sr.json();if(ss.some((s:Stage)=>s.id===id)){const pr=await fetch("/api/parts?familyId="+encodeURIComponent(f.id));const ps=await pr.json();setParts(pr.ok?ps:[]);setFamilyId(f.id);setFlow(fl);setStages(ss);return;}}}
+  for(const f of families){const r=await fetch("/api/flowcharts?familyId="+encodeURIComponent(f.id));if(!r.ok)continue;const fs=await r.json();for(const fl of fs){const sr=await fetch("/api/stages?revisionId="+encodeURIComponent(fl.revision_id));if(!sr.ok)continue;const ss=await sr.json();if(ss.some((s:Stage)=>s.id===id)){const pr=await fetch("/api/parts?familyId="+encodeURIComponent(f.id));const ps=await pr.json();setParts(pr.ok?ps:[]);setFamilyId(f.id);setFlow(fl);setStages(ss);setMachine(ss.find((s:Stage)=>s.id===id)?.default_machine||"");return;}}}
  }
  async function chooseFamily(id:string){
   setFamilyId(id);setFlow(null);setStages([]);setStageId("");setParts([]);setPartId("");setPartCode("");setMachine("");
