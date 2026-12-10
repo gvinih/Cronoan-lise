@@ -1,13 +1,12 @@
 "use client";
 import {FormEvent,useEffect,useState} from "react";
-type Family={id:string;code:string;name:string;description:string|null;parts_count:number;daily_demand:number|null;available_time_sec_per_day:number|null;lead_time_sec:number|null};
+type Family={id:string;code:string;name:string;description:string|null;parts_count:number};
 type Stage={id?:string;code:string;name:string;sequence_no:number;description:string|null;standard_time_sec:number|null};
 type Flow={id:string;code:string;name:string;revision_id:string;revision_code:string;stages_count:number};
 type Study={id:string;part_code:string|null;machine:string|null;operator_name:string|null;analyst_name:string|null;studied_at:string;status:string;laps_count:number;average_sec:number|null;min_sec:number|null;max_sec:number|null};
 type View="overview"|"families"|"new-family";
 type FamilyTab="flow"|"times"|"layout";
 const blankStage=()=>({code:"OP-10",name:"",sequence_no:1,description:"",standard_time_sec:null as number|null});
-const num=(v:string)=>v.trim()===""?null:Number(v);
 const seconds=(v:number|null|undefined)=>v==null?"—":v>=3600?(v/3600).toFixed(2)+" h":v>=60?(v/60).toFixed(2)+" min":v.toFixed(2)+" s";
 export default function Home(){
  const [view,setView]=useState<View>("overview"),[items,setItems]=useState<Family[]>([]);
@@ -25,7 +24,7 @@ export default function Home(){
  function beginEdit(){if(!selected||!flow)return;setCode(selected.code);setName(selected.name);setDescription(selected.description||"");setFlowName(flow.name);setDraftStages(stages.map(s=>({...s})));setEditing(true);setError("");}
  async function showStudies(s:Stage){setSelectedStage(s);setStudies([]);setLoadingStudies(true);try{const r=await fetch("/api/time-studies?stageId="+encodeURIComponent(s.id||""));const d=await r.json();if(!r.ok)throw Error(d.error);setStudies(d);}catch(e){setError(e instanceof Error?e.message:"Falha ao consultar estudos.");}finally{setLoadingStudies(false);}}
  async function createFamily(e:FormEvent){e.preventDefault();setBusy(true);setError("");try{const r=await fetch("/api/families",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code,name,description,flowName,stages:draftStages})});const d=await r.json();if(!r.ok)throw Error(d.error);await load();setView("families");await showFlow(d);setCode("");setName("");setDescription("");setFlowName("Processo de fabricação");setDraftStages([blankStage()]);}catch(e){setError(e instanceof Error?e.message:"Falha ao criar família.");}finally{setBusy(false);}}
- async function saveEdit(e:FormEvent){e.preventDefault();if(!selected)return;setBusy(true);setError("");try{const r=await fetch("/api/families",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:selected.id,code,name,description,flowName,stages:draftStages,dailyDemand:num(dailyDemand),availableTimeSecPerDay:num(availableTime),leadTimeSec:num(leadTime)})});const d=await r.json();if(!r.ok)throw Error(d.error);await load();const refreshed=(await (await fetch("/api/families")).json()).find((f:Family)=>f.id===selected.id);setEditing(false);if(refreshed)await showFlow(refreshed);}catch(e){setError(e instanceof Error?e.message:"Falha ao salvar alterações.");}finally{setBusy(false);}}
+ async function saveEdit(e:FormEvent){e.preventDefault();if(!selected)return;setBusy(true);setError("");try{const r=await fetch("/api/families",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:selected.id,code,name,description,flowName,stages:draftStages})});const d=await r.json();if(!r.ok)throw Error(d.error);await load();const refreshed=(await (await fetch("/api/families")).json()).find((f:Family)=>f.id===selected.id);setEditing(false);if(refreshed)await showFlow(refreshed);}catch(e){setError(e instanceof Error?e.message:"Falha ao salvar alterações.");}finally{setBusy(false);}}
  const standardTotal=stages.reduce((n,s)=>n+(Number(s.standard_time_sec)||0),0),hasStandard=stages.some(s=>s.standard_time_sec!=null);
  const title=view==="overview"?"Visão geral":view==="families"?"Famílias":"Nova família";
  const form=<form onSubmit={editing?saveEdit:createFamily} className="family-editor-form">
