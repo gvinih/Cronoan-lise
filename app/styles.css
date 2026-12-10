@@ -413,3 +413,22 @@ html,body{min-height:100%;background:var(--ui-canvas);color:var(--ui-ink)}
 .process-layout.stations .layout-station:after{display:none}
 @media(max-width:700px){.capacity-summary{grid-template-columns:1fr}.process-layout.stations{grid-template-columns:repeat(2,minmax(130px,1fr))}.family-subnav button{padding-inline:9px;font-size:10px}}
 @media(max-width:430px){.process-layout.stations{grid-template-columns:1fr}}
+
+
+/* Correção visual do fluxograma: neutraliza o estilo global de botões do painel. */
+.family-hub .flow-node,
+.family-hub .flow-node:visited{background:#fff!important;color:#29445e!important;border:1px solid #dce5ee!important;}
+.family-hub .flow-node:hover,
+.family-hub .flow-node.chosen{background:#f2f7fc!important;border-color:#8db2d5!important;color:#29445e!important;}
+.family-hub .flow-node-code{color:#4779a7!important;}
+.family-hub .flow-node-main b{color:#1d3c59!important;}
+.family-hub .flow-node-main small{color:#73869a!important;}
+.family-hub .flow-node-action{color:#4779a7!important;font-weight:750;}
+.family-hub .flow-canvas{padding:28px 22px 24px;background:#fbfcfe;}
+.family-hub .flow-track{width:min(100%,780px);}
+.family-hub .flow-node{min-height:72px;padding:16px 20px;border-radius:10px;grid-template-columns:90px minmax(0,1fr) 90px;box-shadow:0 3px 10px #19334d0b;}
+.family-hub .flow-node-wrap{grid-template-columns:38px minmax(0,1fr);gap:12px;}
+.family-hub .flow-node-main b{font-size:13px;}
+.family-hub .flow-node-main small{font-size:10px;}
+.family-hub .flow-node-action{font-size:10px;}
+@media(max-width:540px){.family-hub .flow-node{grid-template-columns:58px minmax(0,1fr);min-height:68px;padding:12px;}.family-hub .flow-node-action{grid-column:2;text-align:left;}}
