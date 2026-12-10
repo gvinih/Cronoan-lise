@@ -18,7 +18,7 @@ export default function Home(){
  const [familyTab,setFamilyTab]=useState<FamilyTab>("flow"),[layoutMode,setLayoutMode]=useState<"linear"|"stations">("linear");
  async function load(){try{const r=await fetch("/api/families");const d=await r.json();if(!r.ok)throw Error(d.error);setItems(d);}catch(e){setError(e instanceof Error?e.message:"Falha ao carregar famílias.");}}
  useEffect(()=>{void load();},[]);
- function updateStage(i:number,k:keyof Stage,v:string){setDraftStages(a=>a.map((s,n)=>n===i?{...s,[k]:k==="standard_time_sec"?(v===""?null:Number(v)):v}:s));}
+ function updateStage(i:number,k:"code"|"name"|"description"|"standard_time_sec"|"sector"|"default_machine",v:string){setDraftStages(a=>a.map((s,n)=>n===i?{...s,[k]:k==="standard_time_sec"?(v===""?null:Number(v)):v}:s));}
  function addStage(){setDraftStages(a=>[...a,{...blankStage(),code:"OP-"+String((a.length+1)*10),sequence_no:a.length+1}]);}
  async function showFlow(f:Family){setSelected(f);setSelectedStage(null);setStudies([]);setEditing(false);setFamilyTab("flow");setFlow(null);setStages([]);setError("");try{const r=await fetch("/api/flowcharts?familyId="+encodeURIComponent(f.id));const d=await r.json();if(!r.ok)throw Error(d.error);if(d[0]){setFlow(d[0]);const sr=await fetch("/api/stages?revisionId="+encodeURIComponent(d[0].revision_id));const sd=await sr.json();if(!sr.ok)throw Error(sd.error);setStages(sd);}}catch(e){setError(e instanceof Error?e.message:"Falha ao abrir fluxo.");}}
  function beginEdit(){if(!selected||!flow)return;setCode(selected.code);setName(selected.name);setDescription(selected.description||"");setFlowName(flow.name);setDraftStages(stages.map(s=>({...s})));setEditing(true);setError("");}
