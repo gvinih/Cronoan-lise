@@ -316,3 +316,30 @@ html,body{min-height:100%;background:var(--ui-canvas);color:var(--ui-ink)}
 @media(max-width:1050px){.app-shell{grid-template-columns:215px minmax(0,1fr)}.dashboard-grid{grid-template-columns:1fr}.family-list-card{min-height:210px}}
 @media(max-width:760px){.app-shell{display:block}.app-sidebar{position:relative;width:100%;height:auto;padding:12px 16px;display:flex;flex-direction:row;align-items:center;gap:8px}.brand-lockup{padding:0;border:0;flex:1}.brand-mark{width:36px;height:36px}.brand-lockup b{font-size:11px}.brand-lockup small{font-size:7px}.sidebar-label,.sidebar-note,.sidebar-footer{display:none}.side-link{height:36px;padding:0 9px;font-size:10px}.side-link span{font-size:14px}.topbar{height:58px;padding:0 18px}.live-indicator{display:none}.page-content{padding:25px 18px}.dashboard-stats{gap:8px}.dashboard-stats article{padding:12px;grid-template-columns:32px 1fr;column-gap:8px;min-height:88px}.stat-icon{width:30px;height:30px;font-size:15px}.dashboard-stats small{font-size:7px}.dashboard-stats strong{font-size:21px}.stat-caption{font-size:8px}}
 @media(max-width:540px){.app-sidebar{flex-wrap:wrap}.brand-lockup{flex-basis:100%;padding-bottom:10px;border-bottom:1px solid #ffffff18}.side-link{flex:1;justify-content:center}.page-intro{align-items:flex-start;flex-direction:column}.page-intro h1{font-size:26px}.dashboard-stats{grid-template-columns:1fr 1fr}.dashboard-stats article:last-child{grid-column:span 2}.panel{padding:16px}.create-card .fields{grid-template-columns:1fr}.draft-stage-fields{grid-template-columns:75px 1fr}.draft-stage-fields input:last-child{grid-column:1/-1}.form-submit-row{align-items:stretch;flex-direction:column}.form-submit-row button{width:100%}.flow-workspace{padding:16px}.flow-node{grid-template-columns:58px minmax(0,1fr);gap:8px;padding:11px}.flow-node-action{grid-column:2;text-align:left}.flow-connector{padding-top:19px}.operation-header{align-items:flex-start;flex-direction:column}.family-meta{display:none}}
+
+
+/* Navegação por áreas do sistema */
+.app-sidebar .side-link{width:100%;border:0;background:transparent;text-align:left;cursor:pointer;font:inherit;font-size:12px}
+.app-sidebar button.side-link{appearance:none}
+.app-sidebar button.side-link:hover{background:#ffffff13}
+.overview-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);gap:16px}
+.overview-welcome{padding:27px;min-height:220px;background:linear-gradient(120deg,#fff 0%,#f6f9fc 100%)}
+.overview-welcome h2{font-size:22px;line-height:1.25;letter-spacing:-.6px;color:#173653;max-width:510px;margin:13px 0 9px}
+.overview-welcome p{font-size:12px;line-height:1.75;color:#718092;max-width:570px}
+.overview-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.overview-actions button{border:1px solid #0e4596;border-radius:7px;background:#0e4596;color:#fff;padding:11px 14px;font-size:10px;font-weight:750;cursor:pointer}
+.overview-actions button.light{background:#edf3fa;color:#245b91;border-color:#d9e5f2}
+.overview-actions button:hover{filter:brightness(1.06)}
+.overview-shortcuts{display:flex;flex-direction:column;gap:7px}
+.overview-shortcuts>.eyebrow{margin-bottom:5px}
+.overview-shortcuts>a,.overview-shortcuts>button{display:flex;align-items:center;gap:11px;width:100%;padding:12px 8px;border:0;border-top:1px solid #edf0f4;border-radius:0;background:transparent;text-align:left;text-decoration:none;color:#29445e;cursor:pointer}
+.overview-shortcuts>a>span,.overview-shortcuts>button>span{width:34px;height:34px;display:grid;place-items:center;border-radius:8px;background:#edf3fa;color:#2c659c;font-size:17px}
+.overview-shortcuts a div,.overview-shortcuts button div{flex:1}
+.overview-shortcuts b{display:block;font-size:11px;color:#28445e}
+.overview-shortcuts small{display:block;margin-top:4px;font-size:9px;color:#8a99a7}
+.overview-shortcuts strong{font-size:18px;color:#7993ad}
+.families-page{min-height:300px}
+.families-page .family-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
+.families-page .empty-state button{margin-top:8px;border:0;border-radius:7px;background:#0e4596;color:white;padding:10px 14px;font-size:10px;font-weight:750;cursor:pointer}
+@media(max-width:900px){.overview-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.families-page .family-list{grid-template-columns:1fr}.overview-welcome{padding:20px}.overview-welcome h2{font-size:19px}}
