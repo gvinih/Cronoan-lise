@@ -149,3 +149,20 @@ footer{color:#788996;font-size:11px;line-height:1.6}
 .visual-flow-node b{font-size:14px;color:#173b55;margin-top:6px}
 .visual-flow-node span{font-size:11px;color:var(--muted);margin-top:5px}
 @media(max-width:600px){.family-create-panel .fields,.draft-stage-fields{grid-template-columns:1fr}.family-meta{display:none}.family-flow-panel{padding:14px}}
+
+ 
+/* Interação do fluxograma com histórico de cronoanálises */
+.flow-node-button{font:inherit;cursor:pointer;color:var(--ink);appearance:none}
+.flow-node-button:hover,.flow-node-button.chosen{border-color:var(--brand-blue-2);background:#eaf2fb;box-shadow:0 5px 16px #0e45961c;transform:translateY(-1px)}
+.flow-node-button em{display:block;margin-top:8px;color:var(--brand-blue);font-size:10px;font-style:normal;font-weight:750}
+.operation-studies{border-top:1px solid var(--line);margin-top:22px;padding-top:20px}
+.operation-studies .heading{align-items:center;gap:14px;flex-wrap:wrap}
+.operation-studies .heading h2{margin:6px 0 0}
+.operation-studies .primary-link{white-space:nowrap;font-size:12px;padding:11px 14px}
+.operation-study-list{display:grid;gap:8px;margin-top:14px}
+.operation-study-item{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 14px;border:1px solid var(--line);border-radius:9px;background:#fbfcfd}
+.operation-study-item b,.operation-study-item small{display:block}
+.operation-study-item b{font-size:12px;color:#173b55}
+.operation-study-item small{font-size:10px;color:var(--muted);margin-top:5px;line-height:1.5}
+.study-metrics{text-align:right;white-space:nowrap}
+@media(max-width:600px){.operation-study-item{align-items:flex-start;flex-direction:column}.study-metrics{text-align:left}.operation-studies .heading{align-items:flex-start;flex-direction:column}}
