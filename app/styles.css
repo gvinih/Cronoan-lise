@@ -343,3 +343,30 @@ html,body{min-height:100%;background:var(--ui-canvas);color:var(--ui-ink)}
 .families-page .empty-state button{margin-top:8px;border:0;border-radius:7px;background:#0e4596;color:white;padding:10px 14px;font-size:10px;font-weight:750;cursor:pointer}
 @media(max-width:900px){.overview-grid{grid-template-columns:1fr}}
 @media(max-width:650px){.families-page .family-list{grid-template-columns:1fr}.overview-welcome{padding:20px}.overview-welcome h2{font-size:19px}}
+
+
+/* Central técnica da família */
+.family-hub{padding:25px!important}
+.family-hub-header{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding-bottom:20px;border-bottom:1px solid #e8edf2}
+.family-hub-header h2{font-size:24px;letter-spacing:-.7px;color:#173653;margin:8px 0 5px}
+.family-hub-header p{font-size:11px;color:#81909e;margin:0}
+.family-hub-header .primary-link{border:0;cursor:pointer;white-space:nowrap}
+.family-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 22px}
+.family-kpis article{min-width:0;padding:17px 18px;border:1px solid #e2e9f0;border-radius:9px;background:linear-gradient(145deg,#fff,#f8fafc)}
+.family-kpis small,.family-kpis strong,.family-kpis span{display:block}
+.family-kpis small{font-size:9px;letter-spacing:1px;font-weight:850;color:#7b8b9a}
+.family-kpis strong{font-size:clamp(18px,2vw,25px);letter-spacing:-.6px;color:#174b7e;margin:10px 0 6px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.family-kpis span{font-size:9px;color:#8a98a5;line-height:1.5}
+.family-subnav{display:flex;gap:22px;overflow:auto;border-bottom:1px solid #e8edf2;margin:4px 0 18px}
+.family-subnav span{padding:0 2px 11px;color:#8292a0;font-size:10px;font-weight:750;white-space:nowrap}
+.family-subnav span.active{color:#174f87;border-bottom:2px solid #174f87}
+.family-edit-panel{margin-top:18px;padding:20px;border:1px solid #dce6ef;border-radius:10px;background:#f9fbfd}
+.family-edit-panel h3{font-size:16px;color:#173653;margin:5px 0}
+.family-editor-form{display:grid;gap:13px}
+.family-metric-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.family-metric-inputs label{display:grid;gap:6px;font-size:10px;font-weight:750;color:#40576c}
+.family-metric-inputs input{width:100%;min-width:0;border:1px solid #dce4ec;border-radius:6px;padding:10px;background:white;font:inherit;font-size:11px}
+.form-hint{font-size:9px;color:#82919e;line-height:1.5;margin:-5px 0 0}
+.editor-stage .draft-stage-fields{grid-template-columns:75px 1fr 1fr 130px}
+@media(max-width:850px){.family-kpis{grid-template-columns:1fr}.family-metric-inputs{grid-template-columns:1fr 1fr}.editor-stage .draft-stage-fields{grid-template-columns:75px 1fr}.editor-stage .draft-stage-fields input:nth-child(3),.editor-stage .draft-stage-fields input:nth-child(4){grid-column:2}}
+@media(max-width:560px){.family-hub{padding:16px!important}.family-hub-header{flex-direction:column}.family-hub-header .primary-link{width:100%;text-align:center}.family-metric-inputs{grid-template-columns:1fr}.editor-stage .draft-stage-fields{grid-template-columns:1fr}.editor-stage .draft-stage-fields input:nth-child(3),.editor-stage .draft-stage-fields input:nth-child(4){grid-column:auto}}
